@@ -63,12 +63,12 @@ while (1)
 {
    	while (1)
 {
-   	 DP_setCursor(0, 0); // zu Startpunkt springen
+   	 DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_CallSlavePlus(ADDRESS_TEMP, READ); // starten + addressieren
-        unsigned char temp = I2C_Master_ReadPlus(NAK); // lesen und in temp schreiben + beenden
+        I2C_Master_CallSlavePlus(ADDRESS_TEMP, READ); // start + address
+        unsigned char temp = I2C_Master_ReadPlus(NAK); // read, store in 'temp' and stop protocoll
         
-        printf("%i °C", temp); // Messwert ausgeben
+        printf("%i °C", temp); // output value
 }
 
 ```
