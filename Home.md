@@ -44,13 +44,13 @@ while(1)
 /* endlosloop */
 while (1)
 {
-   	DP_setCursor(0, 0); // zu Startpunkt springen
+   	DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_Start(); // Protokoll starten
-        I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // addressieren
-        unsigned char temp = I2C_Master_Read(NAK); // lesen und in temp schreiben
-        I2C_Master_Stop(); // Protokoll beenden
+        I2C_Master_Start(); // start protocoll
+        I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // address
+        unsigned char temp = I2C_Master_Read(NAK); // read & write in temp
+        I2C_Master_Stop(); // end protocoll
         
-        printf("%i °C", temp); // Messwert ausgeben
+        printf("%i °C", temp); // output value
 }
 ```
