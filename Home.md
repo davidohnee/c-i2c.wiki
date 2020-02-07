@@ -85,6 +85,6 @@ while (1)
         
         I2C_Master_ReadComplete(ADDRESS_TEMP, &temperatur, 2); // start, address, read, stop
         
-        printf("%i.%i ", temperatur[MSB], (temperatur[LSB] >> 6) * 25); // lsb: only bits 5, 6, 7 }
-
+        printf("%i.%i ", temperatur[MSB], (temperatur[LSB] >> 6) * 25); // lsb: only bits 5, 6, 7 
+}
 ```
