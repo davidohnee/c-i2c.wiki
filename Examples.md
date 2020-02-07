@@ -10,7 +10,7 @@ For the following examples:
 #define READ 1 // Read mode
 ```
 
-## Init
+# Init
 
 ```
 // *** INIT ***  
@@ -32,7 +32,7 @@ DP_init(); // Display init
 while(1)
 {   […]   }
 ```
-## Read
+# Read
 
 ### manual
 
@@ -85,7 +85,7 @@ while (1)
 }
 ```
 
-## Write
+# Write
 
 ### manual
 
