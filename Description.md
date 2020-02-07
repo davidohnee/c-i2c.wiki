@@ -171,4 +171,4 @@ the protocol or just
 
 the protocol.
 
-for examples, visit the page (Examples)[https://github.com/dxstiny/i2c/wiki/Examples]
+for examples, visit the page [Examples](https://github.com/dxstiny/i2c/wiki/Examples)
