@@ -38,7 +38,42 @@ while(1)
 ```
 ## Read
 
-### Manual
+### manual
+
+```
+/* endlessloop */
+while (1)
+{
+   	DP_setCursor(0, 0); // jump to start
+        
+        I2C_Master_Start(); // start protocoll
+        I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // address
+        unsigned char temp = I2C_Master_Read(NAK); // read & write in temp
+        I2C_Master_Stop(); // end protocoll
+        
+        printf("%i °C", temp); // output value
+}
+```
+
+### semi-automatic
+
+```
+/* endlessloop */
+while (1)
+{
+   	while (1)
+{
+   	 DP_setCursor(0, 0); // zu Startpunkt springen
+        
+        I2C_Master_CallSlavePlus(ADDRESS_TEMP, READ); // starten + addressieren
+        unsigned char temp = I2C_Master_ReadPlus(NAK); // lesen und in temp schreiben + beenden
+        
+        printf("%i °C", temp); // Messwert ausgeben
+}
+
+```
+
+### automatic
 
 ```
 /* endlessloop */
