@@ -123,7 +123,7 @@ Until now, we can execute a protocol with just two commands (CallSlavePlus, Read
 Wouldn't it be easier to have only one function for the whole protocol?
 Yes.
 
-For this reason, I created the following functions, combining the functions CallSlavePlus and ReadPlus/WritePlus
+For this reason, I created the following functions, combining the functions CallSlavePlus and ReadPlus/WritePlus with a flexible amount of bytes to send or read
 
 Read:
 ```
@@ -135,6 +135,7 @@ Read:
  */
 void I2C_Master_ReadComplete(unsigned char, unsigned char *, unsigned char);
 ```
+the parameter "byte" contains the ACK / NAK bits at first, but will then be overwritten in the function with the corresponding results read.
 
 Write:
 ```
