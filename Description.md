@@ -74,6 +74,75 @@ To write, we can use this basic function:
 void I2C_Master_Write(unsigned);
 ```
 
-# General (continue...)
+# General (continued...)
 
 after reading / writing, we have to stop the protocol with the following function
+```
+/**
+ * @brief           Stop
+ */
+void I2C_Master_Stop();
+```
+
+We could also use the restart function, to combine a stop and start function:
+
+```
+/**
+ * @brief           restart -> if start() without having stopped before
+ */
+void I2C_Master_Restart();
+```
+
+# Transfer (continued...)
+
+To simplify the usage of this library, I decided to add the following functions, to combine the read/write function with the stop function
+
+Read:
+```
+/**
+ * @brief               reads from I2C & stops the conversion
+ * @param acknowledge   1 means not acknowledge and 0 means acknowledge. This value will be transmitted when we set the ACKEN bit (above). This bit has application only in master receive mode.
+ * @return              returns the result that was read
+ */
+signed short I2C_Master_ReadPlus(unsigned short);
+```
+
+Write:
+```
+/**
+ * @brief           writes content to I2C & stops the conversion
+ * @param content   what to write (1st Time: address, 2nd Time: )
+ */
+void I2C_Master_WritePlus(unsigned);
+```
+
+We can use these functions as the final transfer function.
+
+Until now, we can execute a protocol with just two commands (CallSlavePlus, ReadPlus/WritePlus)
+
+Wouldn't it be easier to have only one function for the whole protocol?
+Yes.
+
+For this reason, I created the following functions, combining the functions CallSlavePlus and ReadPlus/WritePlus
+
+Read:
+```
+/**
+ * @brief                   starts the conversion, calls a slave, performs multiple write actions and stops the conversion
+ * @param address           address of slave
+ * @param byte              pointer to ACK / NAK Bits: READ RESULTS WILL BE STORED IN THIS ARRAY!!!!
+ * @param contentlength     length of the array "byte": 1 per index, if content is a single char, write "1"
+ */
+void I2C_Master_ReadComplete(unsigned char, unsigned char *, unsigned char);
+```
+
+Write:
+```
+/**
+ * @brief                   starts the conversion, calls a slave, performs multiple write actions and stops the conversion
+ * @param address           address of slave
+ * @param content           char or char array, consisting of all arguments that have to be written
+ * @param contentlength     length of the array "content": 1 per index, if content is a single char, write "1"
+ */
+void I2C_Master_WriteComplete(unsigned char, unsigned char*, char);
+```
