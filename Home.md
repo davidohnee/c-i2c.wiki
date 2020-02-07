@@ -46,10 +46,10 @@ while (1)
 {
    	DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_Start(); // start protocoll
+        I2C_Master_Start(); // start protocol
         I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // address
         unsigned char temp = I2C_Master_Read(NAK); // read & write in temp
-        I2C_Master_Stop(); // end protocoll
+        I2C_Master_Stop(); // end protocol
         
         printf("%i °C", temp); // output value
 }
@@ -66,7 +66,7 @@ while (1)
    	 DP_setCursor(0, 0); // jump to start
         
         I2C_Master_CallSlavePlus(ADDRESS_TEMP, READ); // start + address
-        unsigned char temp = I2C_Master_ReadPlus(NAK); // read, store in 'temp' and stop protocoll
+        unsigned char temp = I2C_Master_ReadPlus(NAK); // read, store in 'temp' and stop protocol
         
         printf("%i °C", temp); // output value
 }
@@ -93,6 +93,46 @@ while (1)
 
 ### manual
 
+```
+/* endlessloop */
+while (1)
+{
+   	DP_setCursor(0, 0); // zu Startpunkt springen
+        
+        I2C_Master_Start(); // start protocol
+        I2C_Master_Write(ADDRESS_TEMP + WRITE); // read = 1 -> address + 1 // address
+        I2C_Master_Write(0xA5); // write 0xA5
+        I2C_Master_Stop(); // stop protocol
+        
+        printf("done!"); // inform user
+}
+```
+
 ### semi-automatic
 
+```
+/* endlessloop */
+while (1)
+{
+   	DP_setCursor(0, 0); // zu Startpunkt springen
+        
+        I2C_Master_CallSlavePlus(ADDRESS_TEMP, WRITE); // starten + addressieren
+        I2C_Master_WritePlus(0xA5); // 0xA5 schreiben
+        
+        printf("geschrieben!”); // Meldung anzeigen
+}
+```
+
 ### automatic
+
+```
+/* endlessloop */
+while (1)
+{
+   	DP_setCursor(0, 0);
+        
+        I2C_Master_WriteComplete(ADDRESS_TEMP, (char[]){0xA5, 0x2B}, 2); // starten, addressieren, schreiben, beenden
+        
+        printf("geschrieben!"); // Meldung anzeigen
+}
+```
