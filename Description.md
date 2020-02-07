@@ -147,3 +147,28 @@ Write:
  */
 void I2C_Master_WriteComplete(unsigned char, unsigned char*, char);
 ```
+
+# Conclusion
+
+You can either:
+
+1. initialize
+2. start
+3. address
+4. write / read
+5. stop
+
+the protocol,
+
+1. initialize
+2. start & address
+4. write / read & stop
+
+the protocol or just
+
+1. initialize
+2. start, address, write / read & stop
+
+the protocol.
+
+for examples, visit the page '(Examples)[https://github.com/dxstiny/i2c/wiki/Examples]'
