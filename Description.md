@@ -1,5 +1,5 @@
 # General
-In order to use all other functions, you'll need to initialize I2C.
+To use all other functions, you must first initialize I2C.
 You can do this with the function
 ```
 /**
@@ -10,15 +10,15 @@ void I2C_Master_Init(const unsigned long clockspeed);
 
 ```
 # Coordination
-Before you can communicate with a slave, you'll need to start the protocol with the following function first.
+Before you can communicate with a slave, you must first start the protocol with the following function
 ```
 /**
  * @brief           start I2C communication
  */
 void I2C_Master_Start();
 ```
-Next, you'll need to call it.
-To do this, you can either stack with the basic functions, or use the extended function
+Next you must call the slave.
+You can either stay with the basic functions or use the advanced function
 
 basic:
 ```
@@ -29,7 +29,7 @@ basic:
 void I2C_Master_Write(unsigned);
 ```
 
-extended (recommended):
+advanced (recommended):
 ```
 /** 
  * @brief           calls the slave, must be executed before write or read functions
@@ -39,7 +39,7 @@ extended (recommended):
 void I2C_Master_CallSlave(unsigned char address, char rw);
 ```
 
-if we combine the start function with the call function, we get this function:
+If we now combine the start function with the call function, we get this function:
 
 ```
 /**
@@ -52,9 +52,9 @@ void I2C_Master_CallSlavePlus(unsigned char, char);
 
 # Transfer
 
-After starting the protocol and calling the slave, we can now write or read content from / to the slave.
+After starting the protocol and calling the slave we can now write or read contents from/to the slave.
 
-To read, we can use this basic function:
+For reading we can use this basic function:
 ```
 /**
  * @brief               reads from I2C
@@ -63,9 +63,9 @@ To read, we can use this basic function:
  */
 signed short I2C_Master_Read(unsigned short);
 ```
-Inform yourself about when you have to send the ACK bit, and when the NAK bit.
+Find out when to send the ACK bit and when to send the NAK bit.
 
-To write, we can use this basic function:
+For writing we can use this basic function:
 ```
 /**
  * @brief           writes content to I2C
@@ -76,7 +76,7 @@ void I2C_Master_Write(unsigned);
 
 # General (continued...)
 
-after reading / writing, we have to stop the protocol with the following function
+After reading / writing we have to stop the protocol with the following function
 ```
 /**
  * @brief           Stop
@@ -84,7 +84,7 @@ after reading / writing, we have to stop the protocol with the following functio
 void I2C_Master_Stop();
 ```
 
-We could also use the restart function, to combine a stop and start function:
+We could also use the restart function to combine the stop and start functions:
 
 ```
 /**
@@ -95,7 +95,7 @@ void I2C_Master_Restart();
 
 # Transfer (continued...)
 
-To simplify the usage of this library, I decided to add the following functions, to combine the read/write function with the stop function
+To simplify the use of this library, I have decided to add the following functions to combine the read/write function with the stop function
 
 Read:
 ```
@@ -116,14 +116,13 @@ Write:
 void I2C_Master_WritePlus(unsigned);
 ```
 
-We can use these functions as the final transfer function.
+We can use these functions as the last transfer function.
 
-Until now, we can execute a protocol with just two commands (CallSlavePlus, ReadPlus/WritePlus)
+So far we can execute a protocol with only two commands (CallSlavePlus, ReadPlus/WritePlus)
 
-Wouldn't it be easier to have only one function for the whole protocol?
-Yes.
+But wouldn't it be easier to have just one function for the entire protocol?
 
-For this reason, I created the following functions, combining the functions CallSlavePlus and ReadPlus/WritePlus with a flexible amount of bytes to send or read
+For this reason I have created the following functions, combining the functions CallSlavePlus and ReadPlus/WritePlus with a flexible number of bytes to send or read
 
 Read:
 ```
@@ -135,7 +134,7 @@ Read:
  */
 void I2C_Master_ReadComplete(unsigned char, unsigned char *, unsigned char);
 ```
-the parameter "byte" contains the ACK / NAK bits at first, but will then be overwritten in the function with the corresponding results read.
+the parameter "byte" initially contains the ACK / NAK bits, but is then overwritten in the function with the corresponding read results
 
 Write:
 ```
@@ -150,25 +149,25 @@ void I2C_Master_WriteComplete(unsigned char, unsigned char*, char);
 
 # Conclusion
 
-You can either:
+You can either
 
 1. initialize
 2. start
-3. address
+3. Addressing
 4. write / read
 5. stop
 
-the protocol,
+the protocol, 
 
 1. initialize
 2. start & address
 4. write / read & stop
 
-the protocol or just
+the protocol or simply
 
 1. initialize
 2. start, address, write / read & stop
 
-the protocol.
+the protocol
 
 for examples, visit the page [Examples](https://github.com/dxstiny/i2c/wiki/Examples)
