@@ -17,7 +17,7 @@ For the following examples:
 ## Init
 
 ```
-// *** INITIALISIERUNG ***  
+// *** INIT ***  
 TRISE = 0x00; // Port B als Input definieren
 ANSELE = 0x00; // Port B auf digital setzen
   
@@ -41,7 +41,7 @@ while(1)
 ### Manual
 
 ```
-/* endlosloop */
+/* endlessloop */
 while (1)
 {
    	DP_setCursor(0, 0); // jump to start
