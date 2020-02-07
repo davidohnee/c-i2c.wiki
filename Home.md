@@ -88,3 +88,11 @@ while (1)
         printf("%i.%i ", temperatur[MSB], (temperatur[LSB] >> 6) * 25); // lsb: only bits 5, 6, 7 
 }
 ```
+
+## Write
+
+### manual
+
+### semi-automatic
+
+### automatic
