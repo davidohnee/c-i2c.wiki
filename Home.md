@@ -81,11 +81,10 @@ while (1)
 {
    	DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_Start(); // start protocoll
-        I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // address
-        unsigned char temp = I2C_Master_Read(NAK); // read & write in temp
-        I2C_Master_Stop(); // end protocoll
+        char temperatur[] = {ACK, NAK}; // 2 bytes, ACK bit first, NAK bit then
         
-        printf("%i °C", temp); // output value
-}
+        I2C_Master_ReadComplete(ADDRESS_TEMP, &temperatur, 2); // start, address, read, stop
+        
+        printf("%i.%i ", temperatur[MSB], (temperatur[LSB] >> 6) * 25); // lsb: only bits 5, 6, 7 }
+
 ```
