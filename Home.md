@@ -40,7 +40,7 @@ while(1)
 
 ### Manual
 
-``
+```
 /* endlosloop */
 while (1)
 {
@@ -53,4 +53,4 @@ while (1)
         
         printf("%i °C", temp); // Messwert ausgeben
 }
-``
+```
