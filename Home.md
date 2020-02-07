@@ -36,3 +36,21 @@ DP_init(); // Display init
 while(1)
 {   […]   }
 ```
+## Read
+
+### Manual
+
+``
+/* endlosloop */
+while (1)
+{
+   	DP_setCursor(0, 0); // zu Startpunkt springen
+        
+        I2C_Master_Start(); // Protokoll starten
+        I2C_Master_Write(ADDRESS_TEMP + READ); // read = 1 -> address + 1 // addressieren
+        unsigned char temp = I2C_Master_Read(NAK); // lesen und in temp schreiben
+        I2C_Master_Stop(); // Protokoll beenden
+        
+        printf("%i °C", temp); // Messwert ausgeben
+}
+``
