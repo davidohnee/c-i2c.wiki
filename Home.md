@@ -114,12 +114,12 @@ while (1)
 /* endlessloop */
 while (1)
 {
-   	DP_setCursor(0, 0); // zu Startpunkt springen
+   	DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_CallSlavePlus(ADDRESS_TEMP, WRITE); // starten + addressieren
-        I2C_Master_WritePlus(0xA5); // 0xA5 schreiben
+        I2C_Master_CallSlavePlus(ADDRESS_TEMP, WRITE); // start + address
+        I2C_Master_WritePlus(0xA5); // write 0xA5
         
-        printf("geschrieben!”); // Meldung anzeigen
+        printf("done!”); // inform user
 }
 ```
 
@@ -129,10 +129,10 @@ while (1)
 /* endlessloop */
 while (1)
 {
-   	DP_setCursor(0, 0);
+   	DP_setCursor(0, 0); // jump to start
         
-        I2C_Master_WriteComplete(ADDRESS_TEMP, (char[]){0xA5, 0x2B}, 2); // starten, addressieren, schreiben, beenden
+        I2C_Master_WriteComplete(ADDRESS_TEMP, (char[]){0xA5, 0x2B}, 2); // start, address, write, stop
         
-        printf("geschrieben!"); // Meldung anzeigen
+        printf("done!"); // inform user
 }
 ```
