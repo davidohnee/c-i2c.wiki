@@ -118,6 +118,8 @@ void I2C_Master_WritePlus(unsigned);
 
 We can use these functions as the last transfer function.
 
+***
+
 So far we can execute a protocol with only two commands (CallSlavePlus, ReadPlus/WritePlus)
 
 But wouldn't it be easier to have just one function for the entire protocol?
