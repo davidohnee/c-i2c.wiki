@@ -14,14 +14,14 @@ For the following examples:
 
 ```
 // *** INIT ***  
-TRISE = 0x00; // Port B als Input definieren
-ANSELE = 0x00; // Port B auf digital setzen
+TRISE = 0x00; // 0 = input, 1 = output
+ANSELE = 0x00; // 0 = digital, 1 = analog
   
-TRISB = 0xFF; // input
-ANSELB = 0x00; // digital
+TRISB = 0xFF; // 0 = input, 1 = output
+ANSELB = 0x00; // 0 = digital, 1 = analog
    
-TRISD = 0x00; // output
-ANSELD = 0x00; // digital
+TRISD = 0x00; // 0 = input, 1 = output
+ANSELD = 0x00; // 0 = digital, 1 = analog
     
 PORTD = 0x00; // Port D off
 
