@@ -10,7 +10,7 @@ void I2C_Master_Init(const unsigned long clockspeed);
 
 ```
 # Coordination
-Before you can communicate with a slave, you must first start the protocol with the following function
+Before you can communicate with a slave, you must first start the protocol with the following function:
 ```
 /**
  * @brief           start I2C communication
