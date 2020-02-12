@@ -58,7 +58,7 @@ For reading we can use this basic function:
 ```
 /**
  * @brief               reads from I2C
- * @param acknowledge   1 means not acknowledge and 0 means acknowledge. This value will be transmitted when we set the ACKEN bit (above). This bit has application only in master receive mode.
+ * @param acknowledge   1 means acknowledge and 0 means not acknowledge. This value will be transmitted when we set the ACKEN bit (above). This bit has application only in master receive mode.
  * @return              returns the result that was read
  */
 signed short I2C_Master_Read(unsigned short);
