@@ -14,13 +14,13 @@ For the following examples:
 
 ```
 // *** INIT ***  
-TRISE = 0x00; // 0 = input, 1 = output
+TRISE = 0x00; // 1 = input, 0 = output
 ANSELE = 0x00; // 0 = digital, 1 = analog
   
-TRISB = 0xFF; // 0 = input, 1 = output
+TRISB = 0xFF; // 1 = input, 0 = output
 ANSELB = 0x00; // 0 = digital, 1 = analog
    
-TRISD = 0x00; // 0 = input, 1 = output
+TRISD = 0x00; // 1 = input, 0 = output
 ANSELD = 0x00; // 0 = digital, 1 = analog
     
 PORTD = 0x00; // Port D off
