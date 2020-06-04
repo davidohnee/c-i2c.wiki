@@ -25,7 +25,7 @@ ANSELD = 0x00; // 0 = digital, 1 = analog
     
 PORTD = 0x00; // Port D off
 
-I2C_Master_Init(); // i2c init
+I2C_Master_Init(100000); // i2c init (100kHz, you can also choose another value)
 DP_init(); // Display init
 
 /* endlessloop */
